@@ -452,9 +452,8 @@ input.feld.zahl { width: 8.5em; text-align: right; font-variant-numeric: tabular
 
 /* Angaben zur Kurzarbeit: Leere Felder werden auf der Seite nicht als Wert gezeigt. */
 window.LT_KA = {
-  termin: '',                 /* z. B. 'Dienstag, 15.12.2026' */
   dauer: '',                  /* z. B. '20 Minuten' */
-  hilfsmittel: 'Taschenrechner',
+  hilfsmittel: 'Tabellenbuch und Taschenrechner',
   /* [Größe, Formelzeichen, Einheit] */
   groessen: [
     ['Spannung', 'U', 'Volt (V)'],
@@ -1826,7 +1825,6 @@ window.LT_STATIONS = [
         '<div class="leiste weiter"><a class="btn primary" href="#station-start">Mit dem Eingangscheck beginnen →</a><a class="btn" href="#uebersicht">Zur Übersicht</a><button type="button" class="btn" id="ka-print">Drucken</button></div>' +
       '</article><aside class="spalte">' +
         '<div class="kasten"><h2>Auf einen Blick</h2><div class="body"><dl>' +
-          '<dt>Termin</dt><dd>' + esc(KA.termin || 'erfährst du im Unterricht') + '</dd>' +
           (KA.dauer ? '<dt>Dauer</dt><dd>' + esc(KA.dauer) + '</dd>' : '') +
           (KA.hilfsmittel ? '<dt>Hilfsmittel</dt><dd>' + esc(KA.hilfsmittel) + '</dd>' : '') +
           '<dt>Stoff</dt><dd>Stationen 1 bis ' + stoff.length + '</dd></dl></div></div>' +
