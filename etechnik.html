@@ -380,6 +380,9 @@ input.feld.zahl { width: 8.5em; text-align: right; font-variant-numeric: tabular
 .zerlegt .sym { display: block; font-size: clamp(28px, 7vw, 40px); font-weight: 800; line-height: 1.1; }
 .zerlegt .sym.fz { font-size: clamp(28px, 7vw, 40px); }
 .zerlegt .role { display: block; font-size: 12.5px; color: var(--muted); }
+.fctl { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.fctl select.feld.einh { width: auto; min-width: 112px; flex: 0 0 auto; }
+.fctl input.feld.zahl { flex: 0 1 130px; min-width: 90px; }
 .worte { font-size: 14px; line-height: 1.7; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 20px !important; max-width: none !important; }
 .worte b { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; }
 
@@ -476,6 +479,27 @@ window.LT_KA = {
     'Schaltungen mit mehreren Widerständen.'
   ]
 };
+
+/* Rechenschema: Gegeben – Gesucht – Formel – Einsetzen – Ergebnis
+   geg: [[Formelzeichen, Wert, Einheit], …]   ges: Formelzeichen   formel: richtige Formel
+   ein: [richtige Zeile, falsche Zeile, …]     erg: [Wert, Einheit, Toleranz] */
+var EINH = ['V', 'A', 'Ω', 'W', 'kW', 'h', 'kWh', '€'];
+var ZEICHEN = ['U', 'I', 'R', 'P', 'W', 't', 'K'];
+var FORMELN = ['P = U · I', 'W = P · t', 'K = W · Preis je kWh', 'U = R · I'];
+function mische(liste, n) { var a = liste.slice(), k = n % a.length; return a.slice(k).concat(a.slice(0, k)); }
+function schema(titel, geg, ges, formel, ein, erg, n) {
+  n = n || 0;
+  var f = geg.map(function (g, i) {
+    var o = { label: 'Gegeben: ' + g[0] + ' =', num: true, a: g[1], unit: g[2], uo: g[3] || EINH };
+    if (i === 0) o.group = titel;
+    return o;
+  });
+  f.push({ label: 'Gesucht', o: ZEICHEN, a: ges });
+  f.push({ label: 'Formel', o: FORMELN, a: formel });
+  f.push({ label: 'Einsetzen', o: mische(ein, n + 1), a: ein[0] });
+  f.push({ label: 'Ergebnis: ' + ges + ' =', num: true, a: erg[0], unit: erg[1], uo: EINH, tol: erg[2] || 0 });
+  return f;
+}
 
 window.LT_STATIONS = [
 
@@ -620,17 +644,13 @@ window.LT_STATIONS = [
         { q: 'Was brauchst du, um die Leistung zu berechnen?', o: ['Spannung und Zeit', 'Widerstand und Zeit', 'nur die Spannung', 'Spannung und Stromstärke'], r: 3, fb: 'P = U · I: Spannung mal Stromstärke.' }
       ] },
 
-    { id: 'l2', type: 'form', lvl: 1, head: 'Aufgabe 2: Leistung berechnen',
-      auftrag: 'Die Leistung der drei Geräte **berechnen**',
-      fields: [
-        { group: 'a) Ladegerät schwarz: 5 V und 3 A', label: 'Gegeben: U', num: true, a: '5', unit: 'V' },
-        { label: 'Gegeben: I', num: true, a: '3', unit: 'A' },
-        { label: 'Formel', o: ['W = P · t', 'P = U · I', 'U = R · I'], a: 'P = U · I' },
-        { label: 'Ergebnis: P', num: true, a: '15', unit: 'W' },
-        { group: 'b) Spielekonsole: 230 V und 1 A', label: 'Ergebnis: P', num: true, a: '230', unit: 'W' },
-        { group: 'c) Bildschirm: 230 V und 0,2 A', label: 'Ergebnis: P', num: true, a: '46', unit: 'W' }
-      ],
-      explain: 'a) 5 V · 3 A = 15 W. b) 230 V · 1 A = 230 W. c) 230 V · 0,2 A = 46 W. Die Werte sind die größte Leistung des Geräts. Im Betrieb ist sie oft kleiner.' },
+    { id: 'l2s', type: 'form', lvl: 1, head: 'Aufgabe 2: Leistung berechnen',
+      auftrag: 'Die Leistung in fünf Schritten **berechnen**: Gegeben – Gesucht – Formel – Einsetzen – Ergebnis',
+      fields: schema('a) Ladegerät schwarz: 5 V und 3 A', [['U', '5', 'V'], ['I', '3', 'A']], 'P', 'P = U · I',
+          ['P = 5 V · 3 A', 'P = 5 V : 3 A', 'P = 5 V + 3 A'], ['15', 'W'], 0)
+        .concat(schema('b) Spielekonsole: 230 V und 1 A', [['U', '230', 'V'], ['I', '1', 'A']], 'P', 'P = U · I',
+          ['P = 230 V · 1 A', 'P = 230 A · 1 V', 'P = 230 V : 1 A'], ['230', 'W'], 1)),
+      explain: 'a) Gegeben: U = 5 V, I = 3 A. Gesucht: P. Formel: P = U · I. Einsetzen: P = 5 V · 3 A. Ergebnis: P = 15 W. b) P = 230 V · 1 A = 230 W. Das ist die größte Leistung des Geräts. Im Betrieb ist sie oft kleiner.' },
 
     { id: 'l3', type: 'form', lvl: 2, head: 'Aufgabe 3: Hält die Sicherung?',
       auftrag: 'Die Stromstärke der Geräte **berechnen** und die Sicherung **prüfen**',
@@ -682,10 +702,21 @@ window.LT_STATIONS = [
       </tbody></table></div>
     <div class="kompakt"><b>Achtung: W gibt es zweimal</b>Als <strong>Formelzeichen</strong> steht W für die elektrische Arbeit. Als <strong>Einheit</strong> steht W für Watt. Beispiel: W = 23 kWh, aber P = 2 300 W.</div>
     <p><b>So rechnest du</b> – am Ölradiator mit 2 300 W, der 10 Stunden läuft:</p>
+    <p><b>Zuerst umrechnen:</b> 2 300 W = 2,3 kW</p>
     <ol class="rechenweg">
-      <li><b>Umrechnen</b><span>2 300 W = 2,3 kW</span></li>
-      <li><b>Arbeit</b><span>W = P · t = 2,3 kW · 10 h = 23 kWh</span></li>
-      <li><b>Kosten</b><span>K = 23 kWh · 0,30 € je kWh = 6,90 €</span></li>
+      <li><b>Gegeben</b><span>P = 2,3 kW &nbsp; t = 10 h</span></li>
+      <li><b>Gesucht</b><span>W</span></li>
+      <li><b>Formel</b><span>W = P · t</span></li>
+      <li><b>Einsetzen</b><span>W = 2,3 kW · 10 h</span></li>
+      <li><b>Ergebnis</b><span>W = 23 kWh</span></li>
+    </ol>
+    <p><b>Dann die Kosten</b> – mit dem Ergebnis von oben:</p>
+    <ol class="rechenweg" style="--st:#6d3fb3">
+      <li><b>Gegeben</b><span>W = 23 kWh &nbsp; Preis = 0,30 € je kWh</span></li>
+      <li><b>Gesucht</b><span>K</span></li>
+      <li><b>Formel</b><span>K = W · Preis je kWh</span></li>
+      <li><b>Einsetzen</b><span>K = 23 kWh · 0,30 € je kWh</span></li>
+      <li><b>Ergebnis</b><span>K = 6,90 €</span></li>
     </ol>
     <p class="small">0,30 € je kWh ist ein beispielhafter Strompreis. In jedem Betrieb ist der Preis anders.</p>
     <p class="worte"><b>Fachwörter</b> die elektrische Arbeit · <span lang="tr">TR elektrik işi</span> · <span lang="uk">UK робота електричного струму</span> &nbsp;|&nbsp; die Kosten · <span lang="tr">TR maliyet</span> · <span lang="uk">UK вартість</span></p>`,
@@ -700,21 +731,29 @@ window.LT_STATIONS = [
       ],
       explain: 'Du teilst durch 1 000. Das Komma rückt drei Stellen nach links.' },
 
-    { id: 'w2', type: 'form', lvl: 1, head: 'Aufgabe 2: Arbeit und Kosten',
-      auftrag: 'Die elektrische Arbeit und die Kosten **berechnen**. Der Strompreis ist 0,30 € je kWh.',
-      fields: [
-        { group: 'a) Der Heizlüfter hat 2 000 W. Er läuft 8 Stunden.', label: 'Leistung in kW', num: true, a: '2', unit: 'kW' },
-        { label: 'Formel für die Arbeit', o: ['W = P · t', 'P = U · I', 'U = R · I'], a: 'W = P · t' },
-        { label: 'Ergebnis: W', num: true, a: '16', unit: 'kWh' },
-        { label: 'Ergebnis: K', num: true, a: '4,80', unit: '€' },
-        { group: 'b) Der Ölradiator hat 2 300 W. Er läuft 24 Stunden.', label: 'Leistung in kW', num: true, a: '2,3', unit: 'kW' },
-        { label: 'Ergebnis: W', num: true, a: '55,2', unit: 'kWh' },
-        { label: 'Ergebnis: K', num: true, a: '16,56', unit: '€' }
-      ],
-      explain: 'a) 2 kW · 8 h = 16 kWh. 16 kWh · 0,30 € = 4,80 €. b) 2,3 kW · 24 h = 55,2 kWh. 55,2 kWh · 0,30 € = 16,56 €.' },
+    { id: 'w2s', type: 'form', lvl: 1, head: 'Aufgabe 2: Die elektrische Arbeit berechnen',
+      auftrag: 'Die elektrische Arbeit in fünf Schritten **berechnen**',
+      pre: '<div class="lt-fall"><b class="lbl">Situation</b>Der Heizlüfter hat 2 000 W. Er läuft 8 Stunden.</div>',
+      fields: [{ group: 'Zuerst umrechnen', label: '2 000 W =', num: true, a: '2', unit: 'kW' }]
+        .concat(schema('Dann rechnen', [['P', '2', 'kW'], ['t', '8', 'h']], 'W', 'W = P · t',
+          ['W = 2 kW · 8 h', 'W = 2 000 kW · 8 h', 'W = 2 kW : 8 h'], ['16', 'kWh'], 0)),
+      explain: '2 000 W = 2 kW. Gegeben: P = 2 kW, t = 8 h. Gesucht: W. Formel: W = P · t. Einsetzen: W = 2 kW · 8 h. Ergebnis: W = 16 kWh.' },
 
-    { id: 'w3', type: 'form', lvl: 2, head: 'Aufgabe 3: Spielekonsole und Elektroauto',
-      auftrag: 'Die Kosten **berechnen**. Der Strompreis ist 0,30 € je kWh.',
+    { id: 'w2k', type: 'form', lvl: 1, head: 'Aufgabe 3: Die Kosten berechnen',
+      auftrag: 'Die Kosten in fünf Schritten **berechnen**',
+      pre: '<div class="lt-fall"><b class="lbl">Situation</b>Der Heizlüfter hat 16 kWh gebraucht. Der Strompreis ist 0,30 € je kWh.</div>',
+      fields: [
+        { group: 'Kosten für den Heizlüfter', label: 'Gegeben: W =', num: true, a: '16', unit: 'kWh', uo: EINH },
+        { label: 'Gegeben: Preis je kWh =', num: true, a: '0,30', unit: '€' },
+        { label: 'Gesucht', o: ZEICHEN, a: 'K' },
+        { label: 'Formel', o: FORMELN, a: 'K = W · Preis je kWh' },
+        { label: 'Einsetzen', o: ['K = 16 kWh : 0,30 € je kWh', 'K = 16 kWh · 0,30 € je kWh', 'K = 2 kW · 0,30 € je kWh'], a: 'K = 16 kWh · 0,30 € je kWh' },
+        { label: 'Ergebnis: K =', num: true, a: '4,80', unit: '€', uo: EINH }
+      ],
+      explain: 'Gegeben: W = 16 kWh, Preis = 0,30 € je kWh. Gesucht: K. Formel: K = W · Preis je kWh. Einsetzen: K = 16 kWh · 0,30 € je kWh. Ergebnis: K = 4,80 €.' },
+
+    { id: 'w3', type: 'form', lvl: 2, head: 'Aufgabe 4: Spielekonsole und Elektroauto',
+      auftrag: 'Die Kosten **berechnen**. Schreibe auf einem Blatt in fünf Schritten mit. Der Strompreis ist 0,30 € je kWh.',
       fields: [
         { group: 'a) Die Spielekonsole im Pausenraum hat 230 W. Sie läuft 1 Stunde.', label: 'Leistung in kW', num: true, a: '0,23', unit: 'kW' },
         { label: 'Ergebnis: W', num: true, a: '0,23', unit: 'kWh' },
@@ -769,17 +808,13 @@ window.LT_STATIONS = [
         { q: 'Welche Formel brauchst du für den Spannungsverlust?', o: ['P = U · I', 'W = P · t', 'U = R · I', 'K = W · Preis je kWh'], r: 2 }
       ] },
 
-    { id: 'r2', type: 'form', lvl: 1, head: 'Aufgabe 2: Spannungsverlust berechnen',
-      auftrag: 'Den Spannungsverlust an der Leitung **berechnen**',
-      fields: [
-        { group: 'a) Die Leitung hat 6 Ω. Es fließen 0,1 A.', label: 'Gegeben: R', num: true, a: '6', unit: 'Ω' },
-        { label: 'Gegeben: I', num: true, a: '0,1', unit: 'A' },
-        { label: 'Formel', o: ['P = U · I', 'U = R · I', 'W = P · t'], a: 'U = R · I' },
-        { label: 'Ergebnis: U', num: true, a: '0,6', unit: 'V' },
-        { group: 'b) Die Leitung hat 4 Ω. Es fließen 0,5 A.', label: 'Ergebnis: U', num: true, a: '2', unit: 'V' },
-        { group: 'c) Die Leitung hat 15 Ω. Es fließen 0,2 A.', label: 'Ergebnis: U', num: true, a: '3', unit: 'V' }
-      ],
-      explain: 'a) 6 Ω · 0,1 A = 0,6 V. b) 4 Ω · 0,5 A = 2 V. c) 15 Ω · 0,2 A = 3 V.' },
+    { id: 'r2s', type: 'form', lvl: 1, head: 'Aufgabe 2: Spannungsverlust berechnen',
+      auftrag: 'Den Spannungsverlust in fünf Schritten **berechnen**: Gegeben – Gesucht – Formel – Einsetzen – Ergebnis',
+      fields: schema('a) Die Leitung hat 6 Ω. Es fließen 0,1 A.', [['R', '6', 'Ω'], ['I', '0,1', 'A']], 'U', 'U = R · I',
+          ['U = 6 Ω · 0,1 A', 'U = 6 Ω : 0,1 A', 'U = 6 A · 0,1 Ω'], ['0,6', 'V'], 1)
+        .concat(schema('b) Die Leitung hat 4 Ω. Es fließen 0,5 A.', [['R', '4', 'Ω'], ['I', '0,5', 'A']], 'U', 'U = R · I',
+          ['U = 4 Ω · 0,5 A', 'U = 4 Ω + 0,5 A', 'U = 4 Ω : 0,5 A'], ['2', 'V'], 0)),
+      explain: 'a) Gegeben: R = 6 Ω, I = 0,1 A. Gesucht: U. Formel: U = R · I. Einsetzen: U = 6 Ω · 0,1 A. Ergebnis: U = 0,6 V. b) U = 4 Ω · 0,5 A = 2 V.' },
 
     { id: 'r3', type: 'cat', lvl: 2, head: 'Aufgabe 3: Welche Leitung passt?',
       auftrag: 'Für jede Leitung den Spannungsverlust **berechnen** und **entscheiden**',
@@ -842,18 +877,18 @@ window.LT_STATIONS = [
         { q: 'Was schreibst du für den Meister?', o: ['eine Störungsmeldung', 'einen Wartungsplan', 'eine Rechnung', 'nichts'], r: 0 }
       ] },
 
-    { id: 'a2', type: 'form', lvl: 1, head: 'Aufgabe 2: Welche Leitung passt?',
+    { id: 'a2s', type: 'form', lvl: 1, head: 'Aufgabe 2: Welche Leitung passt?',
       auftrag: 'Den Spannungsverlust beider Leitungen **berechnen** und eine Leitung **empfehlen**',
-      fields: [
-        { label: 'Formel', o: ['U = R · I', 'P = U · I', 'W = P · t'], a: 'U = R · I' },
-        { label: 'Leitung A (0,4 Ω): U', num: true, a: '1', unit: 'V' },
-        { label: 'Leitung B (2 Ω): U', num: true, a: '5', unit: 'V' },
-        { label: 'Welche Leitung empfiehlst du?', o: ['Leitung B', 'Leitung A'], a: 'Leitung A' }
-      ],
-      explain: 'Leitung A: 0,4 Ω · 2,5 A = 1 V. Das ist weniger als 2 V. Leitung B: 2 Ω · 2,5 A = 5 V. Das ist zu viel.' },
+      fields: schema('Leitung A', [['R', '0,4', 'Ω'], ['I', '2,5', 'A']], 'U', 'U = R · I',
+          ['U = 0,4 Ω · 2,5 A', 'U = 24 V · 2,5 A', 'U = 0,4 Ω : 2,5 A'], ['1', 'V'], 1)
+        .concat([
+          { group: 'Leitung B (2 Ω) – rechne genauso', label: 'Ergebnis: U =', num: true, a: '5', unit: 'V', uo: EINH },
+          { group: 'Deine Empfehlung', label: 'Welche Leitung empfiehlst du?', o: ['Leitung B', 'Leitung A'], a: 'Leitung A' }
+        ]),
+      explain: 'Leitung A: Gegeben: R = 0,4 Ω, I = 2,5 A. Gesucht: U. Formel: U = R · I. Einsetzen: U = 0,4 Ω · 2,5 A. Ergebnis: U = 1 V. Das ist weniger als 2 V. Leitung B: U = 2 Ω · 2,5 A = 5 V. Das ist zu viel.' },
 
     { id: 'a3', type: 'form', lvl: 2, head: 'Aufgabe 3: Was braucht die Leuchte?',
-      auftrag: 'Leistung, elektrische Arbeit und Kosten **berechnen**. Die Leuchte brennt 10 Stunden. Der Strompreis ist 0,30 € je kWh.',
+      auftrag: 'Leistung, elektrische Arbeit und Kosten **berechnen**. Schreibe auf einem Blatt in fünf Schritten mit. Die Leuchte brennt 10 Stunden. Der Strompreis ist 0,30 € je kWh.',
       fields: [
         { label: 'Leistung: P = U · I', num: true, a: '60', unit: 'W' },
         { label: 'Leistung in kW', num: true, a: '0,06', unit: 'kW' },
@@ -1514,7 +1549,7 @@ window.LT_STATIONS = [
         var ctl = f.num ? '<input class="feld zahl" type="text" inputmode="decimal" autocomplete="off" data-answer="' + esc(f.a) + '" data-tol="' + (f.tol || 0) + '" aria-label="' + esc(f.label) + '">'
           : selectHTML(f.o, f.a, f.label, code ? '–' : 'auswählen …');
         if (code) h += '<label class="codebox"><span>' + esc(f.label) + '</span>' + ctl + '</label>';
-        else h += '<label class="fzeile"><span class="flabel">' + md(f.label) + '</span><span class="fctl">' + ctl + (f.unit ? '<span class="einheit">' + esc(f.unit) + '</span>' : '') + '</span></label>';
+        else h += '<label class="fzeile"><span class="flabel">' + md(f.label) + '</span><span class="fctl">' + ctl + (f.uo ? selectHTML(f.uo, f.unit, 'Einheit zu ' + f.label, 'Einheit …').replace('class="feld"', 'class="feld einh"') : (f.unit ? '<span class="einheit">' + esc(f.unit) + '</span>' : '')) + '</span></label>';
       });
       if (open) h += '</div></div>';
       return h;
