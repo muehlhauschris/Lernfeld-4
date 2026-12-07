@@ -361,6 +361,11 @@ input.feld.zahl { width: 8.5em; text-align: right; font-variant-numeric: tabular
   a { color: var(--ink); }
 }
 
+
+/* Video „So arbeiten wir“ (Hochformat 9:16) */
+.reel { max-width: 340px; margin: 8px auto 0; }
+.reel video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #1f2a30; border-radius: 12px; }
+.reel-hinweis { text-align: center; font-size: 14px; color: var(--muted); margin: 10px 0 24px; }
 </style>
 </head>
 <body>
@@ -1645,10 +1650,16 @@ window.LT_STATIONS = [
     var p = $('#lt-print'); if (p) p.addEventListener('click', function () { window.print(); });
   }
 
+  /* =================== So arbeiten wir (Video) =================== */
+  function reelHTML() {
+    return '<nav class="krumen" aria-label="Pfad"><a href="#uebersicht">Lerntheke</a><span aria-hidden="true">›</span>So arbeiten wir</nav><div class="raster einspaltig"><article class="inhalt"><header class="seitentitel"><span class="dach">Metalltechnik · Video · 3 ½ Minuten</span><h1>So arbeiten wir</h1><p class="lead">Jede Stunde hat fünf Schritte. Das Video zeigt, was der Lehrer macht und was du machst.</p></header><div class="reel"><video controls playsinline preload="metadata" poster="so-arbeiten-wir-poster.jpg"><source src="so-arbeiten-wir.mp4" type="video/mp4">Dein Browser kann das Video nicht abspielen. <a href="so-arbeiten-wir.mp4">Video herunterladen</a></video></div><p class="reel-hinweis">Das Video hat Ton. Tippe auf das Bild, um es zu starten.</p><h2>Die fünf Schritte</h2><div class="table-wrap"><table class="lt-tab"><thead><tr><th>Schritt</th><th>Zeit</th><th>Das machst du</th></tr></thead><tbody><tr><td><b>1 · Problemstellung</b></td><td style="white-space:nowrap">5 Min.</td><td>Du suchst das Problem im Fall. Du redest mit deinem Nachbarn darüber.</td></tr><tr><td><b>2 · Zielführungsgespräch</b></td><td style="white-space:nowrap">10 Min.</td><td>Du nennst das Problem in einem Satz. Du gehst auf deine Mitschüler ein.</td></tr><tr><td><b>3 · Arbeitsphase</b></td><td style="white-space:nowrap">15 Min.</td><td>Du holst dein Material selbst. Mit deinem Teampartner besprichst du erst den Weg, dann rechnet ihr.</td></tr><tr><td><b>4 · Sicherung</b></td><td style="white-space:nowrap">10 Min.</td><td>Ein Team stellt vor. Die Klasse prüft. Fehler korrigieren wir gemeinsam.</td></tr><tr><td><b>5 · Reflexion</b></td><td style="white-space:nowrap">5 Min.</td><td>Du gehst mit der Klasse zurück zum Anfang: Problem, Analyse, Handlung.</td></tr></tbody></table></div><div class="leiste" style="margin-top:18px"><a class="btn" href="#uebersicht">Zur Übersicht</a></div></article></div>';
+  }
+
   /* =================== Navigation =================== */
   function route() {
     var h = decodeURIComponent(location.hash.slice(1));
     if (h === 'ergebnis') return { view: 'result' };
+    if (h === 'so-arbeiten-wir') return { view: 'reel' };
     if (h.indexOf('station-') === 0) { var id = h.slice(8), st = ST.find(function (s) { return s.id === id; }); if (st) return { view: 'station', st: st }; }
     return { view: 'overview' };
   }
@@ -1657,6 +1668,7 @@ window.LT_STATIONS = [
     function link(s) { return '<a href="#station-' + s.id + '"' + (cur === s.id ? ' aria-current="page"' : '') + ' style="--st:' + colorOf(s) + '"><span class="st-dot ' + stStatus(s) + '" aria-hidden="true"></span><span class="m">' + esc(s.code || '') + '</span>' + esc(s.nav) + '</a>'; }
     return '<div class="inner"><a href="#uebersicht"' + (cur === 'overview' ? ' aria-current="page"' : '') + '>Übersicht</a><span class="sep" aria-hidden="true"></span>' +
       pflicht().map(link).join('') + '<span class="sep" aria-hidden="true"></span>' + wahl().map(link).join('') +
+      '<a href="#so-arbeiten-wir"' + (cur === 'reel' ? ' aria-current="page"' : '') + '><span class="m">▶</span>So arbeiten wir</a>' +
       '<span class="sep" aria-hidden="true"></span><a href="#ergebnis"' + (cur === 'result' ? ' aria-current="page"' : '') + '>Mein Ergebnis</a></div>';
   }
   function refreshNav() {
@@ -1670,6 +1682,7 @@ window.LT_STATIONS = [
     ILLN = 0;
     refreshNav();
     if (r.view === 'station') { app.style.setProperty('--st', colorOf(r.st)); app.innerHTML = stationHTML(r.st); initStation(r.st); document.title = r.st.title + ' – Lerntheke Instandhaltung'; }
+    else if (r.view === 'reel') { app.style.setProperty('--st', 'var(--akzent)'); app.innerHTML = reelHTML(); document.title = 'So arbeiten wir – Lerntheke Instandhaltung'; }
     else if (r.view === 'result') { app.style.setProperty('--st', 'var(--akzent)'); app.innerHTML = resultHTML(); initResult(); document.title = 'Mein Ergebnis – Lerntheke Instandhaltung'; }
     else { app.style.setProperty('--st', 'var(--akzent)'); app.innerHTML = overviewHTML(); initOverview(); document.title = 'Lerntheke Instandhaltung – LF 4'; }
     var curLink = $('#nav a[aria-current]'), bar = $('#nav .inner');
