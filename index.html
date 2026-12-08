@@ -854,7 +854,17 @@ window.LT_STATIONS = [
         { label: 'Welche Grundmaßnahme ist das?', o: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'], a: 'Wartung' },
         { label: 'Wer macht das?', o: ['Das machen wir selbst.', 'Das macht der Servicetechniker.'], a: 'Das machen wir selbst.' }
       ],
-      explain: 'Nachspannen bewahrt den Soll-Zustand. Das ist Wartung. Wartung und Inspektion machen wir selbst. Den Keilriemen ersetzen ist Instandsetzung – das macht der Servicetechniker.' }
+      explain: 'Nachspannen bewahrt den Soll-Zustand. Das ist Wartung. Wartung und Inspektion machen wir selbst. Den Keilriemen ersetzen ist Instandsetzung – das macht der Servicetechniker.' },
+    { id: 'r5', type: 'tf', nach: true, head: 'Reflexion: Warum ist Instandhaltung eine verantwortungsvolle Aufgabe?',
+      auftrag: 'Die Aussagen als richtig oder falsch **beurteilen**',
+      pre: '<div class="lt-fall"><b class="lbl">Situation</b>Im Wartungshandbuch steht: Spannung des Keilriemens prüfen. Du trägst dein Ergebnis ein und unterschreibst.</div>',
+      items: [
+        { s: 'Mit meiner Unterschrift bestätige ich: Ich habe wirklich geprüft.', v: true },
+        { s: 'Die nächste Schicht verlässt sich auf meinen Eintrag.', v: true },
+        { s: 'Prüfen nach Augenmaß reicht. Die Skala muss ich nicht ablesen.', v: false, k: 'Nur der Wert auf der Skala zeigt, ob die Normalkraft stimmt.' },
+        { s: 'Rutscht der Keilriemen weiter, entstehen Wärme und Verschleiß. Am Ende steht die Maschine.', v: true },
+        { s: 'Wenige Minuten Wartung können einen teuren Stillstand verhindern.', v: true }
+      ] }
   ]
 },
 
