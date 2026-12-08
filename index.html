@@ -921,11 +921,11 @@ window.LT_STATIONS = [
   'use strict';
 
   var ST = window.LT_STATIONS || [];
-  /* Station Reibung ist am Do 10.12.2026 ab 7:50 Uhr bis Mitternacht ausgeblendet (Gerätezeit). Zum Aufheben diesen Block löschen. */
+  /* Die Stationen Reibung und Korrosion sind am Do 10.12.2026 ab 7:50 Uhr bis Mitternacht ausgeblendet (Gerätezeit). Zum Aufheben diesen Block löschen. */
   (function () {
     var jetzt = new Date(), von = new Date(2026, 11, 10, 7, 50, 0), bis = new Date(2026, 11, 11, 0, 0, 0);
-    if (jetzt >= von && jetzt < bis) ST = ST.filter(function (s) { return s.id !== 'reibung'; });
-    else if (jetzt < von && von - jetzt < 2147483647) setTimeout(function () { if (location.hash === '#station-reibung') location.hash = '#uebersicht'; location.reload(); }, von - jetzt + 500);
+    if (jetzt >= von && jetzt < bis) ST = ST.filter(function (s) { return s.id !== 'reibung' && s.id !== 'korrosion'; });
+    else if (jetzt < von && von - jetzt < 2147483647) setTimeout(function () { if (location.hash === '#station-reibung' || location.hash === '#station-korrosion') location.hash = '#uebersicht'; location.reload(); }, von - jetzt + 500);
   })();
   var KEY = 'lf4-lerntheke-v2';
 
