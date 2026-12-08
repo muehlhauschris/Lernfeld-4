@@ -830,7 +830,7 @@ window.LT_STATIONS = [
         { s: 'Wird der Keilriemen gespannt, wird die Reibungskraft größer.', v: true },
         { s: 'Ein lockerer Keilriemen hat eine zu kleine Normalkraft.', v: true, k: 'Die Kette: Keilriemen locker → Normalkraft zu klein (200 N) → der Keilriemen rutscht, es gilt nur die kleinere Reibungszahl 0,45 → kleine Reibungskraft: 0,45 · 200 N = 90 N.' }
       ] },
-    { id: 'r4', type: 'form', lvl: 0, head: 'Reflexion: Zurück zur DIN 31051',
+    { id: 'r4', type: 'form', lvl: 0, nach: true, head: 'Reflexion: Zurück zur DIN 31051',
       auftrag: 'Die Maßnahme **einordnen**',
       pre: '<div class="lt-fall"><b class="lbl">Situation</b>Du hast die Spannschraube nachgestellt. Die Skala zeigt jetzt 800 N. Der Keilriemen haftet.</div>',
       fields: [
@@ -1542,7 +1542,7 @@ window.LT_STATIONS = [
   }
 
   function stationHTML(st) {
-    var c = stCount(st), main = st.tasks.filter(function (t) { return !t.sich; }), sich = st.tasks.filter(function (t) { return t.sich; });
+    var c = stCount(st), main = st.tasks.filter(function (t) { return !t.sich && !t.nach; }), sich = st.tasks.filter(function (t) { return t.sich; }), nach = st.tasks.filter(function (t) { return t.nach && !t.sich; });
     var nx = nextStation(st), stt = stStatus(st);
     var levels = st.tasks.some(function (t) { return t.lvl != null; });
     var art = /^Ausblick/.test(st.nr) ? 'Ausblick' : (st.kind === 'wahl' ? 'Wahlstation' : 'Pflichtstation');
@@ -1557,6 +1557,7 @@ window.LT_STATIONS = [
         '<section class="input"><h2 class="abschnittskopf">Material</h2>' + mat + '</section>' +
         main.map(taskHTML).join('') +
         (sich.length ? '<div class="sich-band">' + ICON.ziel + '<div><h2>Sicherung</h2><p>Ist die Sicherung richtig, ist die Station erledigt.</p></div></div>' + sich.map(taskHTML).join('') : '') +
+        nach.map(taskHTML).join('') +
         selfHTML(st) +
         '<div class="leiste weiter">' + (st.weiter ? '<a class="btn" href="' + st.weiter.href + '" target="_blank" rel="noopener">' + esc(st.weiter.label) + ' ↗</a>' : '') +
           (nx ? '<a class="btn primary" href="#station-' + nx.id + '">Weiter: ' + esc(nx.nr + ' – ' + nx.nav) + ' →</a>' : '<a class="btn primary" href="#ergebnis">Zu meinem Ergebnis →</a>') +
