@@ -847,6 +847,16 @@ window.LT_STATIONS = [
         { s: 'Wird der Keilriemen gespannt, wird die Reibungskraft größer.', v: true },
         { s: 'Ein lockerer Keilriemen hat eine zu kleine Normalkraft.', v: true, k: 'Die Kette: Keilriemen locker → Normalkraft zu klein (200 N) → der Keilriemen rutscht, es gilt nur die kleinere Reibungszahl 0,45 → kleine Reibungskraft: 0,45 · 200 N = 90 N.' }
       ] },
+    { id: 'r6', type: 'tf', nach: true, head: 'Reflexion: Was hat der Keilriemen mit der Aufbauschneide zu tun?',
+      auftrag: 'Die Aussagen als richtig oder falsch **beurteilen**',
+      pre: '<div class="lt-fall"><b class="lbl">Situation</b>Der Keilriemen rutscht. An der Drehmaschine wird gerade Aluminium gedreht.</div>',
+      items: [
+        { s: 'Rutscht der Keilriemen, dreht das Futter langsamer als vorgegeben.', v: true },
+        { s: 'Dreht das Futter zu langsam, klebt Aluminium leichter an der Schneide fest.', v: true, k: 'Das ist Adhäsion. So entsteht die Aufbauschneide (Station 4).' },
+        { s: 'Eine Aufbauschneide macht die Oberfläche glatter.', v: false, k: 'Die Oberfläche wird rau, und das Maß stimmt nicht mehr.' },
+        { s: 'Ein richtig gespannter Keilriemen schützt also auch Werkzeug und Werkstück.', v: true }
+      ],
+      explain: 'Die Kette: Keilriemen rutscht → Futter dreht zu langsam → Aluminium klebt an der Schneide (Adhäsion) → Aufbauschneide → Oberfläche rau, Maß falsch.' },
     { id: 'r4d', type: 'form', lvl: 0, nach: true, head: 'Reflexion: Zurück zur DIN 31051',
       auftrag: 'Jede Tätigkeit einer Grundmaßnahme **zuordnen**',
       pre: '<div class="lt-fall"><b class="lbl">Situation</b>Du hast die Spannschraube nachgestellt. Die Skala zeigt jetzt 800 N. Der Keilriemen haftet.</div>',
