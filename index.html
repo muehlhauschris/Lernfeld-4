@@ -847,18 +847,19 @@ window.LT_STATIONS = [
         { s: 'Wird der Keilriemen gespannt, wird die Reibungskraft größer.', v: true },
         { s: 'Ein lockerer Keilriemen hat eine zu kleine Normalkraft.', v: true, k: 'Die Kette: Keilriemen locker → Normalkraft zu klein (200 N) → der Keilriemen rutscht, es gilt nur die kleinere Reibungszahl 0,45 → kleine Reibungskraft: 0,45 · 200 N = 90 N.' }
       ] },
-    { id: 'r4b', type: 'form', lvl: 0, nach: true, head: 'Reflexion: Zurück zur DIN 31051',
+    { id: 'r4c', type: 'form', lvl: 0, nach: true, head: 'Reflexion: Zurück zur DIN 31051',
       auftrag: 'Die Maßnahmen **einordnen**',
       pre: '<div class="lt-fall"><b class="lbl">Situation</b>Du hast die Spannschraube nachgestellt. Die Skala zeigt jetzt 800 N. Der Keilriemen haftet.</div>',
       fields: [
-        { label: 'Welche Grundmaßnahme ist das?', o: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'], a: 'Wartung' },
-        { label: 'Wer macht das?', o: ['Das machen wir selbst.', 'Das macht der Servicetechniker.'], a: 'Das machen wir selbst.' },
+        { label: 'Vorher hast du die Skala abgelesen: 200 N. Welche Grundmaßnahme war das?', o: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'], a: 'Inspektion' },
+        { label: 'Dann hast du die Spannschraube nachgestellt. Welche Grundmaßnahme ist das?', o: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'], a: 'Wartung' },
+        { label: 'Wer macht beides?', o: ['Das machen wir selbst.', 'Das macht der Servicetechniker.'], a: 'Das machen wir selbst.' },
         { label: 'Weitergedacht: Der Keilriemen ist rissig und wird ersetzt. Welche Grundmaßnahme ist das?', o: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'], a: 'Instandsetzung' },
         { label: 'Wer ersetzt den Keilriemen?', o: ['Das machen wir selbst.', 'Das macht der Servicetechniker.'], a: 'Das macht der Servicetechniker.' },
         { label: 'Ein besserer Keilriemen mit höherer Haftreibungszahl wird eingebaut. Welche Grundmaßnahme ist das?', o: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'], a: 'Verbesserung' },
         { label: 'Ein automatischer Riemenspanner wird nachgerüstet. Welche Grundmaßnahme ist das?', o: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'], a: 'Verbesserung' }
       ],
-      explain: 'Nachspannen bewahrt den Soll-Zustand. Das ist Wartung. Wartung und Inspektion machen wir selbst. Einen rissigen Keilriemen ersetzen ist Instandsetzung – das macht der Servicetechniker. Ein besserer Keilriemen oder ein automatischer Riemenspanner macht die Maschine besser als vorher. Das ist Verbesserung.' },
+      explain: 'Die Skala ablesen stellt den Ist-Zustand fest. Das ist Inspektion. Nachspannen bewahrt den Soll-Zustand. Das ist Wartung. Wartung und Inspektion machen wir selbst. Einen rissigen Keilriemen ersetzen ist Instandsetzung – das macht der Servicetechniker. Ein besserer Keilriemen oder ein automatischer Riemenspanner macht die Maschine besser als vorher. Das ist Verbesserung.' },
     { id: 'r5', type: 'tf', nach: true, head: 'Reflexion: Warum ist Instandhaltung eine verantwortungsvolle Aufgabe?',
       auftrag: 'Die Aussagen als richtig oder falsch **beurteilen**',
       pre: '<div class="lt-fall"><b class="lbl">Situation</b>Im Wartungshandbuch steht: Spannung des Keilriemens prüfen. Du trägst dein Ergebnis ein und unterschreibst.</div>',
