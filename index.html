@@ -362,6 +362,7 @@ input.feld.zahl { width: 8.5em; text-align: right; font-variant-numeric: tabular
 }
 
 
+.hauptnav .sep + .sep { display: none; }
 /* Video „So arbeiten wir“ (Hochformat 9:16) */
 .reel { max-width: 340px; margin: 8px auto 0; }
 .reel video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #1f2a30; border-radius: 12px; }
@@ -921,11 +922,12 @@ window.LT_STATIONS = [
   'use strict';
 
   var ST = window.LT_STATIONS || [];
-  /* Die Stationen Reibung und Korrosion sind am Do 10.12.2026 ab 7:50 Uhr bis Mitternacht ausgeblendet (Gerätezeit). Zum Aufheben diesen Block löschen. */
+  var AUS = false;
+  /* Die Stationen Reibung und Korrosion und der Reiter „So arbeiten wir“ sind am Do 10.12.2026 ab 7:50 Uhr bis Sonntag 13.12.2026, 0:00 Uhr ausgeblendet (Gerätezeit). Zum Aufheben diesen Block löschen. */
   (function () {
-    var jetzt = new Date(), von = new Date(2026, 11, 10, 7, 50, 0), bis = new Date(2026, 11, 11, 0, 0, 0);
-    if (jetzt >= von && jetzt < bis) ST = ST.filter(function (s) { return s.id !== 'reibung' && s.id !== 'korrosion'; });
-    else if (jetzt < von && von - jetzt < 2147483647) setTimeout(function () { if (location.hash === '#station-reibung' || location.hash === '#station-korrosion') location.hash = '#uebersicht'; location.reload(); }, von - jetzt + 500);
+    var jetzt = new Date(), von = new Date(2026, 11, 10, 7, 50, 0), bis = new Date(2026, 11, 13, 0, 0, 0);
+    if (jetzt >= von && jetzt < bis) { AUS = true; ST = ST.filter(function (s) { return s.id !== 'reibung' && s.id !== 'korrosion'; }); }
+    else if (jetzt < von && von - jetzt < 2147483647) setTimeout(function () { if (location.hash === '#station-reibung' || location.hash === '#station-korrosion' || location.hash === '#so-arbeiten-wir') location.hash = '#uebersicht'; location.reload(); }, von - jetzt + 500);
   })();
   var KEY = 'lf4-lerntheke-v2';
 
@@ -1665,7 +1667,7 @@ window.LT_STATIONS = [
   function route() {
     var h = decodeURIComponent(location.hash.slice(1));
     if (h === 'ergebnis') return { view: 'result' };
-    if (h === 'so-arbeiten-wir') return { view: 'reel' };
+    if (h === 'so-arbeiten-wir' && !AUS) return { view: 'reel' };
     if (h.indexOf('station-') === 0) { var id = h.slice(8), st = ST.find(function (s) { return s.id === id; }); if (st) return { view: 'station', st: st }; }
     return { view: 'overview' };
   }
@@ -1674,7 +1676,7 @@ window.LT_STATIONS = [
     function link(s) { return '<a href="#station-' + s.id + '"' + (cur === s.id ? ' aria-current="page"' : '') + ' style="--st:' + colorOf(s) + '"><span class="st-dot ' + stStatus(s) + '" aria-hidden="true"></span><span class="m">' + esc(s.code || '') + '</span>' + esc(s.nav) + '</a>'; }
     return '<div class="inner"><a href="#uebersicht"' + (cur === 'overview' ? ' aria-current="page"' : '') + '>Übersicht</a><span class="sep" aria-hidden="true"></span>' +
       pflicht().map(link).join('') + '<span class="sep" aria-hidden="true"></span>' + wahl().map(link).join('') +
-      '<a href="#so-arbeiten-wir"' + (cur === 'reel' ? ' aria-current="page"' : '') + '><span class="m">▶</span>So arbeiten wir</a>' +
+      (AUS ? '' : '<a href="#so-arbeiten-wir"' + (cur === 'reel' ? ' aria-current="page"' : '') + '><span class="m">▶</span>So arbeiten wir</a>') +
       '<span class="sep" aria-hidden="true"></span><a href="#ergebnis"' + (cur === 'result' ? ' aria-current="page"' : '') + '>Mein Ergebnis</a></div>';
   }
   function refreshNav() {
