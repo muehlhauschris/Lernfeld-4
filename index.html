@@ -829,7 +829,15 @@ window.LT_STATIONS = [
         { s: 'Die Haftreibung ist größer als die Gleitreibung.', v: true },
         { s: 'Wird der Keilriemen gespannt, wird die Reibungskraft größer.', v: true },
         { s: 'Ein lockerer Keilriemen hat eine zu kleine Normalkraft.', v: true, k: 'Die Kette: Keilriemen locker → Normalkraft zu klein (200 N) → der Keilriemen rutscht, es gilt nur die kleinere Reibungszahl 0,45 → kleine Reibungskraft: 0,45 · 200 N = 90 N.' }
-      ] }
+      ] },
+    { id: 'r4', type: 'form', lvl: 0, head: 'Reflexion: Zurück zur DIN 31051',
+      auftrag: 'Die Maßnahme **einordnen**',
+      pre: '<div class="lt-fall"><b class="lbl">Situation</b>Du hast die Spannschraube nachgestellt. Die Skala zeigt jetzt 800 N. Der Keilriemen haftet.</div>',
+      fields: [
+        { label: 'Welche Grundmaßnahme ist das?', o: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'], a: 'Wartung' },
+        { label: 'Wer macht das?', o: ['Das machen wir selbst.', 'Das macht der Servicetechniker.'], a: 'Das machen wir selbst.' }
+      ],
+      explain: 'Nachspannen bewahrt den Soll-Zustand. Das ist Wartung. Wartung und Inspektion machen wir selbst. Den Keilriemen ersetzen ist Instandsetzung – das macht der Servicetechniker.' }
   ]
 },
 
