@@ -503,10 +503,16 @@ window.LT_STATIONS = [
       ],
       explain: 'Diese Reihenfolge findest du auch in der Dokumentation im Tabellenbuch S. 318: Istzustand – Arbeiten – Inbetriebnahme (Funktionsprüfung) – Bestätigung.' },
 
-    { id: 'p1s2', type: 'gaps', sich: true, head: 'Sicherung: Die vier Grundmaßnahmen',
-      auftrag: 'Den Lückentext **vervollständigen** und **überprüfen**',
-      text: 'Die Instandhaltung hat nach DIN 31051 vier Grundmaßnahmen. Die {Wartung} bewahrt den Soll-Zustand. Die {Inspektion} stellt den Ist-Zustand fest und beurteilt ihn. Die {Instandsetzung} stellt den {Soll-Zustand} wieder her. Die {Verbesserung} steigert die Zuverlässigkeit, die Instandhaltbarkeit oder die Sicherheit. Einen gerissenen Riemen ersetzt bei uns der {Servicetechniker}.',
-      extra: ['Bediener', 'Ist-Zustand', 'Probelauf'] }
+    { id: 'p1s3', type: 'cat', sich: true, head: 'Sicherung: Die vier Grundmaßnahmen',
+      auftrag: 'Jede Aussage einer Grundmaßnahme **zuordnen**',
+      cats: ['Wartung', 'Inspektion', 'Instandsetzung', 'Verbesserung'],
+      items: [
+        { s: 'Sie bewahrt den Soll-Zustand.', c: 0 },
+        { s: 'Sie stellt den Ist-Zustand fest und beurteilt ihn.', c: 1 },
+        { s: 'Sie stellt den Soll-Zustand wieder her.', c: 2 },
+        { s: 'Sie steigert die Zuverlässigkeit, die Instandhaltbarkeit oder die Sicherheit.', c: 3 },
+        { s: 'Einen gerissenen Riemen ersetzen. Das macht bei uns der Servicetechniker.', c: 2 }
+      ] }
   ]
 },
 
@@ -663,10 +669,16 @@ window.LT_STATIONS = [
         { s: 'Syntheseöl – PGLP 100, zweigeteiltes Sinnbild', c: 1, k: 'Das zweigeteilte Sinnbild zeigt: Syntheseöl. Es darf nicht zu Mineralöl.' }
       ] },
 
-    { id: 'p3s2', type: 'gaps', sich: true, head: 'Sicherung: Das richtige Öl',
-      auftrag: 'Den Lückentext **vervollständigen** und **überprüfen**',
-      text: 'Die Kennzeichnung CLP 150 steht für ein {Getriebeöl}. Das L steht für Wirkstoffe für mehr {Korrosionsschutz} und Alterungsbeständigkeit. Das P steht für Wirkstoffe gegen Reibung und {Verschleiß}. Die Zahl 150 ist die {Viskositätsklasse}. Ein Öl ist {typgleich}, wenn Buchstaben und Zahl gleich sind. Die {Marke} spielt dabei keine Rolle. Ein zweigeteiltes Sinnbild bedeutet {Syntheseöl}.',
-      extra: ['Hydrauliköl', 'Farbe', 'Mineralöl'] }
+    { id: 'p3s3', type: 'tf', sich: true, head: 'Sicherung: Das richtige Öl',
+      auftrag: 'Die Aussagen als richtig oder falsch **beurteilen**',
+      items: [
+        { s: 'CLP 150 ist ein Getriebeöl.', v: true },
+        { s: 'Das L steht für Wirkstoffe für mehr Korrosionsschutz und Alterungsbeständigkeit.', v: true },
+        { s: 'Das P steht für Wirkstoffe gegen Reibung und Verschleiß.', v: true },
+        { s: 'Die Zahl 150 ist die Füllmenge in Litern.', v: false, k: 'Die Zahl ist die Viskositätsklasse.' },
+        { s: 'Ein Öl ist typgleich, wenn Buchstaben und Zahl gleich sind. Die Marke spielt keine Rolle.', v: true },
+        { s: 'Ein zweigeteiltes Sinnbild bedeutet Mineralöl.', v: false, k: 'Zweigeteilt bedeutet Syntheseöl. Ungeteilt bedeutet Mineralöl.' }
+      ] }
   ]
 },
 
@@ -722,10 +734,15 @@ window.LT_STATIONS = [
         { s: 'Weiter trocken drehen.', c: 1 }
       ] },
 
-    { id: 'v4', type: 'gaps', sich: true, head: 'Sicherung: Verschleiß an der Schneide',
-      auftrag: 'Den Lückentext **vervollständigen** und **überprüfen**',
-      text: 'Bei der {Abrasion} wird Werkstoff abgetragen. Bei der {Adhäsion} bleibt Werkstoff am Werkzeug kleben. Am Drehmeißel entsteht so die {Aufbauschneide}. Sie sitzt auf der {Spanfläche}. Das Werkstück wird zu {klein}, und die Oberfläche wird {rau}. Dagegen hilft {Schneidöl}.',
-      extra: ['Freifläche', 'groß', 'glatt'] }
+    { id: 'v5', type: 'tf', sich: true, head: 'Sicherung: Verschleiß an der Schneide',
+      auftrag: 'Die Aussagen als richtig oder falsch **beurteilen**',
+      items: [
+        { s: 'Bei der Abrasion wird Werkstoff abgetragen.', v: true },
+        { s: 'Bei der Adhäsion bleibt Werkstoff am Werkzeug kleben.', v: true },
+        { s: 'Die Aufbauschneide sitzt auf der Freifläche.', v: false, k: 'Sie sitzt auf der Spanfläche, direkt an der Schneidkante.' },
+        { s: 'Mit Aufbauschneide wird das Werkstück zu klein und die Oberfläche rau.', v: true },
+        { s: 'Gegen die Aufbauschneide hilft Schneidöl.', v: true }
+      ] }
   ]
 },
 
